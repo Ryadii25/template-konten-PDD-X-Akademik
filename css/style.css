@@ -1,92 +1,468 @@
 /* =====================================================================
-           CUSTOM STYLES — IG CAROUSEL STUDIO (BLUE EDITION)
-        ====================================================================== */
-        * {
-            box-sizing: border-box;
-        }
+   DESIGN TOKENS & CUSTOM STYLES — IG CAROUSEL STUDIO
+===================================================================== */
+:root {
+    /* Colors: Editor UI (Flat Navy/Gray + 1 Blue Accent) */
+    --color-bg: #090e1a;
+    --color-surface: #111827;
+    --color-surface-elevated: #172033;
+    --color-surface-input: #0b1120;
+    --color-border: #26334d;
+    --color-border-strong: #3b4f75;
 
-        body {
-            background-color: #060c1a;
-            color: #f8fafc;
-            font-family: 'Inter', sans-serif;
-        }
+    --color-text: #f8fafc;
+    --color-text-muted: #94a3b8;
+    --color-text-secondary: #cbd5e1;
 
-        /* Custom Scrollbar Halus */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #070e20;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e3a8a;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #2563eb;
-        }
+    --color-accent: #2563eb;
+    --color-accent-hover: #1d4ed8;
+    --color-accent-subtle: #172554;
+    --color-accent-text: #60a5fa;
 
-        /* Sembunyikan scrollbar horizontal pada tab namun tetap bisa di-scroll */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+    --color-danger: #fca5a5;
+    --color-danger-bg: #450a0a;
+    --color-danger-border: #991b1b;
 
-        /* Pola Grid Teknis Nuansa Biru untuk Canvas Instagram */
-        .slide-grid-bg {
-            background-color: #081021;
-            background-image:
-                radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.32) 0%, rgba(14, 165, 233, 0.08) 38%, transparent 65%),
-                linear-gradient(to right, rgba(56, 189, 248, 0.065) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(56, 189, 248, 0.065) 1px, transparent 1px);
-            background-size: 100% 100%, 64px 64px, 64px 64px;
-        }
+    --color-warning: #fde68a;
+    --color-warning-bg: #451a03;
+    --color-warning-border: #b45309;
 
-        /* Efek Glow Kartu Stat & Glassmorphism Biru */
-        .blue-glass-card {
-            background: rgba(13, 25, 54, 0.85);
-            border: 2px solid rgba(56, 189, 248, 0.18);
-            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.55);
-        }
+    --color-success: #6ee7b7;
 
-        .blue-pill-badge {
-            background: rgba(30, 64, 175, 0.35);
-            border: 2px solid rgba(56, 189, 248, 0.35);
-            color: #7dd3fc;
-        }
+    /* Artboard 1080x1350 Tokens (Solid, Editorial) */
+    --art-bg: #0b1220;
+    --art-card-bg: #131e33;
+    --art-card-border: #243452;
+    --art-chip-bg: #1c2a45;
+    --art-chip-border: #31456b;
+    --art-text: #f8fafc;
+    --art-text-muted: #cbd5e1;
+    --art-text-subtle: #94a3b8;
+    --art-accent: #2563eb;
+    --art-accent-text: #60a5fa;
 
-        /* Progress Bar Gradient Biru Elektrik */
-        .blue-progress-fill {
-            background: linear-gradient(90deg, #2563eb 0%, #0ea5e9 55%, #38bdf8 100%);
-            box-shadow: 0 0 24px rgba(14, 165, 233, 0.45);
-        }
+    /* Radius Scale */
+    --radius-sm: 8px;
+    --radius-md: 12px;
 
-        /* Kartu CTA Penutup Biru Cerah */
-        .blue-cta-box {
-            background: linear-gradient(135deg, #2563eb 0%, #0284c7 60%, #0ea5e9 100%);
-            box-shadow: 0 20px 45px rgba(37, 99, 235, 0.4);
-        }
+    /* Spacing Scale (4/8px) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
 
-        /* Artboard Scaling Container */
-        #artboard-scale-box {
-            position: relative;
-            overflow: hidden;
-            border-radius: 24px;
-            box-shadow: 0 25px 60px -12px rgba(2, 8, 28, 0.9), 0 0 0 1px rgba(56, 189, 248, 0.18);
-        }
+    /* Layout */
+    --header-height: 60px;
+}
 
-        #ig-artboard {
-            width: 1080px;
-            height: 1350px;
-            transform-origin: top left;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 68px 72px 64px 72px;
-        }
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Focus Ring untuk Aksesibilitas Keyboard */
+:where(button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent-text);
+    outline-offset: 2px;
+}
+
+/* Scrollbar Flat */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* =====================================================================
+   DESKTOP WORKSPACE LAYOUT
+===================================================================== */
+@media (min-width: 1024px) {
+    .studio-preview-pane {
+        height: calc(100dvh - var(--header-height));
+    }
+
+    .studio-editor-pane {
+        height: calc(100dvh - var(--header-height));
+    }
+}
+
+/* =====================================================================
+   EDITOR FORM & UI COMPONENTS
+===================================================================== */
+.studio-btn {
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.studio-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.studio-btn-primary {
+    background-color: var(--color-accent);
+    color: #ffffff;
+    border: 1px solid var(--color-accent);
+}
+
+.studio-btn-primary:hover:not(:disabled) {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+.studio-btn-secondary {
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.studio-btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-border-strong);
+    background-color: #1e293b;
+}
+
+.studio-btn-danger {
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger-border);
+}
+
+.studio-btn-danger:hover:not(:disabled) {
+    background-color: #7f1d1d;
+}
+
+.studio-icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 150ms ease, border-color 150ms ease;
+    cursor: pointer;
+}
+
+.studio-icon-btn:hover:not(:disabled) {
+    border-color: var(--color-border-strong);
+    background-color: #1e293b;
+}
+
+.studio-icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.studio-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-1);
+}
+
+.studio-input,
+.studio-textarea,
+.studio-select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-input);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 16px;
+    line-height: 1.4;
+    transition: border-color 150ms ease;
+}
+
+@media (min-width: 1024px) {
+    .studio-input,
+    .studio-textarea,
+    .studio-select {
+        font-size: 14px;
+    }
+}
+
+.studio-input::placeholder,
+.studio-textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+.studio-input:focus,
+.studio-textarea:focus,
+.studio-select:focus {
+    border-color: var(--color-accent-text);
+    outline: none;
+}
+
+/* Accordion */
+.studio-accordion {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg);
+    overflow: hidden;
+}
+
+.studio-accordion-trigger {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.studio-accordion-trigger:hover {
+    background-color: var(--color-surface-elevated);
+}
+
+.studio-accordion-chevron {
+    transition: transform 150ms ease;
+    color: var(--color-text-muted);
+}
+
+.studio-accordion-trigger[aria-expanded="true"] .studio-accordion-chevron {
+    transform: rotate(180deg);
+}
+
+.studio-accordion-panel {
+    padding: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+/* Popover Menu */
+.studio-menu {
+    min-width: 220px;
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    padding: var(--space-1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.studio-menu-item {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    text-align: left;
+    cursor: pointer;
+}
+
+.studio-menu-item:hover {
+    background-color: #24324d;
+}
+
+.studio-menu-item-danger {
+    color: var(--color-danger);
+}
+
+.studio-menu-item-danger:hover {
+    background-color: var(--color-danger-bg);
+}
+
+/* =====================================================================
+   ARTBOARD PREVIEW, FILMSTRIP & OFFSCREEN EXPORT STAGE
+===================================================================== */
+#artboard-scale-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--art-bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.ig-artboard {
+    width: 1080px;
+    height: 1350px;
+    transform-origin: top left;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 68px 72px 64px 72px;
+    background-color: var(--art-bg);
+    color: var(--art-text);
+}
+
+.art-card {
+    background-color: var(--art-card-bg);
+    border: 2px solid var(--art-card-border);
+}
+
+.art-badge {
+    background-color: #162442;
+    border: 2px solid var(--art-accent);
+    color: #93c5fd;
+}
+
+.art-bar-fill {
+    background-color: var(--art-accent);
+}
+
+.art-cta-box {
+    background-color: var(--art-accent);
+}
+
+/* Pagination Dots Artboard (Menyusut jika > 10 slide) */
+.art-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background-color: #334155;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.art-dot-active {
+    width: 44px;
+    background-color: var(--art-accent);
+}
+
+.art-dots-dense .art-dot {
+    width: 9px;
+    height: 9px;
+}
+
+.art-dots-dense .art-dot-active {
+    width: 26px;
+}
+
+.art-dots-ultra .art-dot {
+    width: 7px;
+    height: 7px;
+}
+
+.art-dots-ultra .art-dot-active {
+    width: 18px;
+}
+
+/* Compact mobile bottom bar buttons (>= 44px touch target) */
+.mobile-bar-btn {
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Filmstrip Miniatur Asli Slide */
+.filmstrip-card {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.filmstrip-card:hover {
+    border-color: var(--color-border-strong);
+}
+
+.filmstrip-card.is-active {
+    border: 2px solid var(--color-accent-text);
+    background-color: var(--color-accent-subtle);
+}
+
+.filmstrip-thumb-frame {
+    width: 64px;
+    height: 80px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: var(--art-bg);
+    border: 1px solid var(--art-card-border);
+}
+
+.filmstrip-thumb-scale {
+    width: 1080px;
+    height: 1350px;
+    transform: scale(0.059259);
+    transform-origin: top left;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Offscreen Stage untuk Export html2canvas tanpa transform */
+#export-stage {
+    position: fixed;
+    left: -99999px;
+    top: 0;
+    width: 1080px;
+    height: 1350px;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
